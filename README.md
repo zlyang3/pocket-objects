@@ -1,61 +1,34 @@
 # Pocket Objects
 
-把桌上的小物件变成会回应你的像素伙伴。用鼠标绕着台灯画一圈，看支臂和灯罩转过去；点一下桌面，让拉力车转头开到那里。再给桌面风扇通电，看网罩里的三片扇叶从静止开始加速。三个物件都由水平像素切片画成。
+[中文 README](README.zh-CN.md)
 
-**Codex 原生悬停实录** · 鼠标移到拉力车上，整辆车原地转圈；移到台灯上，灯座稳住，灯头环顾一圈。画面截自 Windows 桌宠浮窗，指针标记来自录制时的鼠标位置。
+Turn everyday objects into pixel-art pets for Codex. Hover over the rally coupe and it spins in place. Hover over the desk lamp and its shade turns while the base stays planted.
 
-![Codex 原生浮窗中的拉力车和台灯依次响应悬停](assets/native-hover.gif)
+![Native Codex recording of the coupe and lamp responding to hover](assets/native-hover.gif)
 
-## 打开工作台
+Recorded from the Windows Codex pet overlay. The arrow marks the mouse position sampled during recording.
 
-![网页工作台中的灯光追踪与小车转向](assets/demo.gif)
+## Try a pet
 
-下载或克隆仓库，用现代浏览器打开 [index.html](index.html)。网页完全在本地运行，不需要安装依赖。也可以将仓库根目录作为静态网站托管。
+Download or clone the repository and open [index.html](index.html) locally in a browser. Pick an object and hover over it, or use the hover playback button. The workbench plays the idle and hover frames from the same sprite sheet that goes into the ZIP.
 
-| 操作 | 折臂台灯 | 拉力小车 | 桌面电风扇 |
-| --- | --- | --- | --- |
-| 移动鼠标 | 底座固定，支臂和灯罩转向指针，光斑随之移动 | 保持当前目标 | 保持开关状态 |
-| 点击或轻触 | 指定照向的位置 | 转头、前进，靠近目标时减速停车 | 开机或关机，扇叶逐渐加速或减速 |
-| 键盘 | 聚焦桌面画布后，用方向键移动目标点 | 同左 | 聚焦画布后按空格或回车切换开关 |
-| 拆开切片 | 展开灯座、支臂和灯罩的水平层 | 展开从车轮到车顶的 23 层 | 展开底座、机壳、扇叶和网罩的截面 |
+| Pet | Hover animation |
+| --- | --- |
+| Rally coupe | The car turns in place and returns to its parked heading. |
+| Desk lamp | The arm and shade swivel together above a fixed base. |
+| Desk fan | Three blades spin behind a stationary grille. |
 
-## 导出 Codex 桌宠
+Choose **导出桌宠** to download the selected pet. Extract the pet folder into `~/.codex/pets/` (or the `pets/` directory under your custom Codex home), then select it in Codex. Each ZIP includes a manifest and a transparent v2 sprite sheet with nine animation states and sixteen directional poses. Codex controls when these play. On the tested Windows build, hovering selects the five-frame action in the `jumping` row. [Windows cursor behavior](https://github.com/openai/codex/issues/33224)
 
-在物件架选中一个物体，点击「导出桌宠」。浏览器会在本地生成一个 ZIP，内含该宠物的目录、`pet.json` 和透明的 `spritesheet.png`。把 ZIP 中的整个宠物目录放到 `~/.codex/pets/` 下，然后在 Codex 桌宠选择器中选用。若设置了自定义 Codex 主目录，将它放入该目录下的 `pets/`。
+## Make your own
 
-导出的 v2 图集是 8 × 11 格，每格 192 × 208 像素。前九行对应待机、移动和工作等状态，最后两行是按顺时针排列的 16 个朝向。网页会连续计算转角和目标位置。Codex 根据自己的状态播放预先画好的帧，具体何时触发朝向由客户端决定。
+1. Describe an object in Codex. Generate a single pixel-art reference and refine it until you like its appearance.
+2. Open [Object Studio](studio.html) locally. Import the approved image, mark the moving parts or describe them, and specify what happens during idle and hover. Download the brief.
+3. Give the brief to Codex to prepare aligned slices and a rig. Import the resulting `material.json` into Studio. [Material authoring guide (Chinese)](AUTHORING.md)
+4. Preview idle and hover, approve the motion, then export the ZIP. To resume later, reopen the saved brief.
 
-**拉力小车的悬停动作是原地转圈。** 将实体鼠标移到车上，客户端播放五帧转身动画，最后回到停车朝向。当前 Windows 版在持续悬停时默认播放三遍，随后回到待机。移出再移入可以重新触发。**台灯悬停时，支臂带着灯罩环顾一圈，底座保持原位。**
+The earbud case went through this workflow and was checked in Codex. Its indicator pulses while the case is closed. On hover, the lid opens and the earbuds rise and spin.
 
-![从台灯悬停帧截取的灯头转动预览](assets/lamp-hover.gif)
-![从小车的悬停动作行截取的转圈预览](assets/rally-hover.gif)
+## How it works
 
-**桌面电风扇**用同一个悬停动作驱动扇叶。下图取自导出的五帧，底座、机壳和网罩在这段动画中固定。
-
-![从风扇桌宠包提取的悬停帧](assets/fan-hover.gif)
-
-Windows AppX 26.1120.6357.0 把实体鼠标悬停映射到动作表的第五行（`jumping`）。三个物件都在这一行画入各自的转动姿态。另两行的 16 个朝向由 Computer Use 光标位置驱动，实体鼠标绕车移动不会指定车头方向。参见 [Windows 客户端的实测记录](https://github.com/openai/codex/issues/33224)。
-
-## 从一张图制作自己的桌宠
-
-1. 在 Codex 对话里描述物件，先生成一张单图。继续用 prompt 改外观，直到你确认这一版。
-2. 打开 [Object Studio](studio.html)，导入定稿图。在图上点选并命名可动部件，或直接描述动作。写明待机与悬停时分别怎么动，下载制作单。
-3. 把制作单交回 Codex，按 [素材制作说明](AUTHORING.md) 根据原图和动作准备切片，再将返回的 `material.json` 导入网页。
-4. 在网页看待机，移入鼠标看悬停。两种预览都取自最终图集。满意后勾选确认、导出桌宠 ZIP；需要调整时，可退回修改部件、动作或素材。
-
-耳机仓走完了这条制作流程，并已由作者在原生 Codex 中确认效果：待机时仓盖合上、琥珀灯闪动；悬停时仓盖打开，两只耳机升起并自转。
-
-制作单内含定稿图与标记，稍后可以重新打开。图片生成和修改在 Codex 对话中进行；网页在本地处理文件。首次发布新物件时，把导出的 ZIP 装到 Codex，用实体鼠标确认真实触发效果。
-
-发布一个版本时，从同一版本的工作台导出各物件 ZIP，作为 GitHub Release 附件；README 首页放原生实录，并提供网页试玩与桌宠下载两个入口。
-
-## 三个物件如何共用一个渲染器
-
-[render.js](render.js) 把物体描述为若干部件。每个部件提供带高度 `z` 的透明水平切片和一个根据当前姿态返回旋转角的函数。所有切片围绕同一个装配原点定位。绘制时先按高度合并排序，再旋转、沿屏幕纵向压缩并按层抬升。拆层滑动效果仅改变层距。
-
-- 拉力车把一张横排切片图作为一个部件。切片来自先前生成的橙色轿跑四视图，内嵌于 [assets/rally.js](assets/rally.js)，直接打开本地文件也能导出像素。
-- 台灯用 [render.js](render.js) 里的截面函数生成灯座、支臂和灯罩。灯座角度保持为零，另外两件共享指向目标的转角。网页上的光斑单独绘制，导出图集使用透明背景。
-- 电风扇的部件定义在 [fan.js](fan.js)。扇叶绕水平轴转动，每个姿态在不同高度留下不同的截面。三个相同叶片每转过 120° 就回到相同的外观，因此只需预存这一段的切片。每帧通过 `slicesFor(pose)` 取出相应截面，和固定网罩一起按高度绘制。网页的开关推进转角，Codex 导出则从中取五个等间隔姿态。
-- [desk.js](desk.js) 将指针、触摸和按键转成朝向与位移。[export.js](export.js) 将同一个绘制函数用于桌宠动作帧和 ZIP 导出。给新物体加行为时，先确定哪部分固定、哪部分运动，以及哪个事件驱动它。再加入物件架、预览姿态与导出动作。
-
-像素切片技术参考 [SpriteCook 的 sprite stacking 教程](https://www.spritecook.ai/blog/sprite-stacking-pixel-art)。本仓库使用独立实现的浏览器渲染器和本地生成的素材。
+The renderer draws horizontal pixel slices from bottom to top. Parts can have independent pivots: the coupe turns as one stack, the lamp turns at its support, and the fan changes the blade slices around a horizontal axle. These poses are baked into the exported atlas. [Renderer](render.js) · [Fan example](fan.js) · [Atlas exporter](export.js) · [Sprite stacking technique](https://www.spritecook.ai/blog/sprite-stacking-pixel-art)

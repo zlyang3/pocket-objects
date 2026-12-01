@@ -9,14 +9,14 @@
 <div class="workbench">
 <section class="stagebox" aria-label="互动工作台"><div class="stage" id="stage">
 <div class="stagehead"><span><i class="live"></i> LIVE DESK</span><b id="stageName">折臂台灯</b></div>
-<canvas id="desk" width="400" height="278" tabindex="0" aria-label="互动桌面，移动指针或使用方向键"></canvas>
-<small id="hint">移动鼠标，让灯光跟着你走</small>
-</div><div class="tools"><button id="explode" aria-pressed="false"><i class="stackicon">≋</i> <span>拆开切片</span></button><button id="reset"><i>↺</i> 复位</button></div></section>
+<canvas id="desk" width="400" height="278" tabindex="0" aria-label="桌宠待机与悬停预览"></canvas>
+<small id="hint">将鼠标移到物件上，预览悬停动作</small>
+</div><div class="tools"><button id="hover">播放悬停</button><button id="reset"><i>↺</i> 回到待机</button></div></section>
 <aside id="collection"><h2>物件架 <small>COLLECTION</small></h2><div id="choices">
 <button class="choice active" data-id="lamp" aria-pressed="true"><canvas width="88" height="78"></canvas><span><b>折臂台灯</b><small>Desk lamp</small></span><i>↗</i></button>
 <button class="choice" data-id="rally" aria-pressed="false"><canvas width="88" height="78"></canvas><span><b>拉力小车</b><small>Rally coupe</small></span><i>↗</i></button>
 <button class="choice" data-id="fan" aria-pressed="false"><canvas width="88" height="78"></canvas><span><b>桌面电风扇</b><small>Desk fan</small></span><i>↗</i></button></div>
-<div class="export"><h3>带到 Codex</h3><p id="exportText">把折臂台灯的动作打包为桌宠。</p><button id="download" disabled>导出桌宠 <span aria-hidden="true">↓</span></button><small id="status" role="status"></small></div>
+<div class="export"><h3>带到 Codex</h3><p id="exportText">将选中的物件和动作图集打包。</p><button id="download" disabled>导出桌宠 <span aria-hidden="true">↓</span></button><small id="status" role="status"></small></div>
 </aside></div></main>
 <script src="assets/rally.js"></script><script src="fan.js"></script><script src="render.js"></script><script src="export.js"></script><script src="desk.js"></script>
 </body></html>

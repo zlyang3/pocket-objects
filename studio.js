@@ -154,11 +154,7 @@
   function animate(t){
     if(sheet && step===2){
       const hover=mode==="hover",elapsed=Math.max(0,t-clock);
-      // The native hover row repeats three times and then returns to idle.
-      const active=hover && elapsed<3*840;
-      const idleTime=Math.max(0,elapsed-(hover?3*840:0))%6600;
-      const cell=active?32+Math.min(4,Math.floor(elapsed%840/140)):
-                        [1680,2340,3000,3840,4680,6600].findIndex(end=>idleTime<end);
+      const cell=PetExport.previewCell(hover,elapsed);
       if(cell!==lastCell || sheet!==lastSheet){
         const ctx=$("motion").getContext("2d");ctx.clearRect(0,0,192,208);
         ctx.drawImage(sheet,cell%8*192,Math.floor(cell/8)*208,192,208,0,0,192,208);

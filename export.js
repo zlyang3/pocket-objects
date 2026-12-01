@@ -92,5 +92,10 @@ const PetExport = (() => {
     return zip([[key+"/pet.json",new TextEncoder().encode(JSON.stringify(manifest,null,2))],
                 [key+"/spritesheet.png",new Uint8Array(await img.arrayBuffer())]]);
   }
-  return {pack,atlas,buildAtlas,packSheet,poseFor};
+  function previewCell(hover,elapsed){
+    if(hover && elapsed<2520)return 32+Math.min(4,Math.floor(Math.max(0,elapsed)%840/140));
+    const idleTime=Math.max(0,elapsed-(hover?2520:0))%6600;
+    return [1680,2340,3000,3840,4680,6600].findIndex(end=>idleTime<end);
+  }
+  return {pack,atlas,buildAtlas,packSheet,poseFor,previewCell};
 })();
