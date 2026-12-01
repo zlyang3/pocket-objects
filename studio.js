@@ -54,8 +54,14 @@
   $("copyArt").onclick=()=>{
     const name=$("name").value.trim(),prompt=$("prompt").value.trim();
     if(!name&&!prompt)return message("先写下想做的物件，或希望怎样修改。");
-    copy((source?"请基于我附上的当前单图修改，保留未提及的外观。":"请生成一张物件外观单图。")+
-      "\n物件："+name+"\n要求："+prompt+"\n物件完整入画，部件容易辨认。这一步只出单图，等我确认再做切片。");
+    const lines=[
+      source?"请基于我附上的单图修改，只改我点名的部分，保留其余轮廓、配色和部件关系。":"请生成一张适合做桌宠的物件外观单图。",
+      name && "物件："+name,
+      prompt && "我的要求："+prompt,
+      "除非我另行指定画风，采用复古像素游戏道具风：用清楚的阶梯状像素边缘勾出轮廓，用少量平涂色块表现材质。每种材质用两三档明暗，金属高光也收成几块亮色。避免照片质感、写实产品渲染和柔焦渐变。",
+      "让物件完整入画，背景用对比清楚的单色。选一个能看清主要部件的角度，缩到桌宠大小仍能一眼认出来。这一步只出一张图，等我确认再做切片。"
+    ];
+    copy(lines.filter(Boolean).join("\n"));
   };
   async function readImage(url){
     if(!/^data:image\/(?:png|jpeg|webp);base64,/i.test(url))throw Error("请选择 PNG、JPEG 或 WebP 图片。");
