@@ -35,6 +35,13 @@ def encode(layers):
     return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
+def keyframe(value):
+    """Numeric entries rotate only. Offsets are applied after rotation, in world axes."""
+    if isinstance(value, dict):
+        return value.get("angle", 0), tuple(value.get("offset", (0, 0, 0))), value.get("brightness", 1)
+    return value, (0, 0, 0), 1
+
+
 def build(brief, rig, directory):
     if brief.get("format") != "pocket-brief-1" or rig["briefId"] != brief["revision"]:
         raise ValueError("The rig must refer to this approved brief revision.")
@@ -63,24 +70,28 @@ def build(brief, rig, directory):
         if any(len(a) != count for a in angles):
             raise ValueError(f"{state} needs {count} angles per animated part")
         sequences[state] = []
-        for pose in zip(*angles):
+        for entries in zip(*angles):
+            pose = tuple(keyframe(entry) for entry in entries)
             if pose not in poses:
                 poses.append(pose)
             sequences[state].append(poses.index(pose))
     bounds = []
     for pose in poses:
-        for p, pivot, box, angle in zip(parts, pivots, corners, pose):
-            bounds.append((box - pivot) @ rotation(p, angle).T + pivot)
+        for p, pivot, box, (angle, shift, _) in zip(parts, pivots, corners, pose):
+            bounds.append((box - pivot) @ rotation(p, angle).T + pivot + shift)
     low = np.floor(np.concatenate(bounds).min(0)).astype(int) - 1
     shape = np.ceil(np.concatenate(bounds).max(0)).astype(int) - low + 2
     images = []
     for pose in poses:
         merged = np.zeros((*shape, 4), dtype=np.uint8)
-        for p, pivot, (indices, palette), angle in zip(parts, pivots, indexed_parts, pose):
+        for p, pivot, (indices, palette), (angle, shift, brightness) in zip(parts, pivots, indexed_parts, pose):
             inverse = rotation(p, angle).T
-            offset = pivot + inverse @ (low - pivot)
+            offset = pivot + inverse @ (low - pivot - shift)
             grid = affine_transform(indices, inverse, offset, output_shape=tuple(shape),
                                     order=0, prefilter=False, mode="grid-constant")
+            if brightness != 1:
+                palette = palette.copy()
+                palette[:, :3] = np.clip(np.rint(palette[:, :3] * brightness), 0, 255)
             merged[grid > 0] = palette[grid[grid > 0]]
         images.append(encode(merged))
     return dict(format="pocket-material-1", briefId=brief["revision"], size=shape.tolist(),
