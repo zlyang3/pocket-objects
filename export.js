@@ -38,12 +38,14 @@ const PetExport = (() => {
     return pose;
   }
   function atlas(id) {
+    return buildAtlas((ctx,row,i,x,y)=>{
+      Desk.draw(ctx,id,x,y+(id==="rally"?134:166),poseFor(id,row,i));
+    });
+  }
+  function buildAtlas(drawFrame) {
     const sheet=Desk.canvas(1536,2288),ctx=sheet.getContext("2d");
     counts.forEach((count,row)=>{
-      for(let i=0;i<count;i++){
-        const pose=poseFor(id,row,i);
-        Desk.draw(ctx,id,i*192+96,row*208+(id==="rally"?134:166),pose);
-      }
+      for(let i=0;i<count;i++) drawFrame(ctx,row,i,i*192+96,row*208);
     });
     return sheet;
   }
@@ -81,11 +83,14 @@ const PetExport = (() => {
   async function pack(id) {
     const key="pocket-"+id;
     const name={lamp:"折臂台灯",rally:"拉力小车",fan:"桌面电风扇"}[id];
+    return packSheet(key,name,atlas(id));
+  }
+  async function packSheet(key,name,sheet) {
     const manifest={id:key,displayName:name,description:"Pocket Objects · "+name,
                     spriteVersionNumber:2,spritesheetPath:"spritesheet.png"};
-    const img=await new Promise((resolve,reject)=>atlas(id).toBlob(b=>b?resolve(b):reject(Error("PNG encoding failed")),"image/png"));
+    const img=await new Promise((resolve,reject)=>sheet.toBlob(b=>b?resolve(b):reject(Error("PNG encoding failed")),"image/png"));
     return zip([[key+"/pet.json",new TextEncoder().encode(JSON.stringify(manifest,null,2))],
                 [key+"/spritesheet.png",new Uint8Array(await img.arrayBuffer())]]);
   }
-  return {pack,atlas};
+  return {pack,atlas,buildAtlas,packSheet,poseFor};
 })();

@@ -90,8 +90,11 @@ const Desk = (() => {
     objects.rally = [{slices:car,turn:p=>p.angle}];
   }
   function draw(ctx, id, x, y, pose) {
+    drawParts(ctx, objects[id], x, y, pose);
+  }
+  function drawParts(ctx, parts, x, y, pose) {
     const {scale=1, gap=1, lift=0, squeeze=.68} = pose;
-    const pieces=objects[id].flatMap(part => (part.slicesFor ? part.slicesFor(pose) : part.slices).map(layer => ({
+    const pieces=parts.flatMap(part => (part.slicesFor ? part.slicesFor(pose) : part.slices).map(layer => ({
       layer, angle:part.turn(pose)
     })));
     // Global height order keeps the moving shade and its support correctly occluded.
@@ -112,5 +115,5 @@ const Desk = (() => {
   }
   const heading = (dx,dy) => Math.atan2(-dx,dy);
   const wrap = a => Math.atan2(Math.sin(a),Math.cos(a));
-  return {load,draw,canvas,heading,wrap};
+  return {load,draw,drawParts,canvas,heading,wrap};
 })();

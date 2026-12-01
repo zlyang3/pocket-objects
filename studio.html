@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>制作桌宠 · Pocket Objects</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"></head>
+<body><header><div class="wrap nav"><a class="brand" href="index.html"><i class="mark"></i>Pocket Objects</a><a href="index.html">返回物件架 ↗</a></div></header>
+<main class="wrap"><div class="intro"><h1>Object <em>Studio</em><span>.</span></h1><p>在 Codex 对话里改图，在这里选部件、看动作、导出桌宠。</p></div>
+<ol class="steps"><li>确认单图</li><li>指定动作</li><li>预览与导出</li></ol>
+<div class="editor">
+<div id="board" class="board"><div id="reference" hidden><img id="art" alt="当前物件定稿"><div id="pins"></div></div>
+<div id="empty"><b>放入物件单图</b><p>选择你在 Codex 中确认的 PNG、JPEG 或 WebP。</p><label class="btn" for="photo">选择图片</label></div>
+<canvas id="motion" width="192" height="208" tabindex="0" aria-label="移入查看悬停动作" hidden></canvas></div>
+<section class="controls">
+<div data-step="0"><h2>确认物件外观</h2><p>先在对话里生成一张完整物件图。对颜色、轮廓或视角不满意，可以继续描述修改。</p>
+<label>物件名称<input id="name" type="text" placeholder="例如：双盘磁带机"></label>
+<label>出图或改图要求<textarea id="prompt" placeholder="例如：保留机身，把两个卷盘改成橙色"></textarea></label>
+<button id="copyArt">复制给 Codex 的提示词</button>
+<label class="btn" for="photo">导入或更换图片</label><input id="photo" type="file" accept="image/png,image/jpeg,image/webp" class="file">
+<button class="primary" id="confirmArt">确认这张图，选择部件 →</button>
+<label class="link" for="resume">已有制作单？从文件继续</label><input id="resume" type="file" accept=".json" class="file"></div>
+<div data-step="1" hidden><h2>哪些部件会动？</h2><p>在图上点一下标记部件，或直接用文字描述移动范围、转轴和固定部分。</p><div id="parts"></div>
+<label>待机时<textarea id="idle" placeholder="例如：机身静止，卷盘停在原位"></textarea></label>
+<label>鼠标悬停时<textarea id="hover" placeholder="例如：两个卷盘分别绕中心顺时针转，机身和按键固定"></textarea></label>
+<button class="primary" id="brief">确认动作，下载制作单 →</button><button id="backArt">← 返回改图</button></div>
+<div data-step="2" hidden><h2>预览桌宠动作</h2>
+<p id="handoff">把制作单交给 Codex，由它按定稿图准备切片。完成后，在这里导入返回的 material.json。</p>
+<button id="copyBuild">复制素材制作指令</button>
+<label class="btn" for="material">导入素材文件</label><input id="material" type="file" accept=".json" class="file">
+<div id="playControls" hidden><div class="playModes"><button id="playIdle" aria-pressed="true">待机</button><button id="playHover" aria-pressed="false">悬停</button></div>
+<p>将鼠标移入画面可试播悬停，移开恢复待机。</p>
+<label class="check"><input id="approve" type="checkbox">已看过动作，使用此版导出</label>
+<button class="primary" id="zip" disabled>导出 Codex 桌宠 ZIP ↓</button></div>
+<button id="backRig">← 返回修改动作</button></div>
+<p id="message" role="status" aria-live="polite"></p>
+</section></div></main>
+<script src="render.js"></script><script src="export.js"></script><script src="studio.js"></script></body></html>
