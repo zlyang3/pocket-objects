@@ -6,7 +6,15 @@ const PetExport = (() => {
     const phase=i/counts[row]*tau, swing=Math.sin(phase);
     const pose={angle:-.84,scale:id==="lamp"?1.83:1.98,lift:0};
     switch(row){
-      case 0: pose.angle+=.09*swing;pose.lift=1-Math.cos(phase);break;
+      case 0:
+        if (id === "rally") {
+          // Compress the body by up to one source pixel; keep the wheel contact patch planted.
+          pose.gap = 1 - (1 - Math.cos(phase)) / 44;
+        } else {
+          pose.angle += .09*swing;
+          pose.lift = 1-Math.cos(phase);
+        }
+        break;
       case 1: case 2:
         pose.angle=(row===1?-1:1)*Math.PI/2+.09*swing;
         pose.lift=(1-Math.cos(phase*2))*2;break;

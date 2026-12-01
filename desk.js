@@ -20,7 +20,7 @@ const bench = (() => {
     });
     document.querySelector("#stageName").textContent=labels[id][0];
     document.querySelector("#hint").textContent=labels[id][1];
-    document.querySelector("#exportText").textContent="把"+labels[id][0]+"的动作打包为桌宠。";
+    document.querySelector("#exportText").textContent="把"+labels[id][0]+"的动作打包为桌宠。Windows 版 Codex 的实体鼠标悬停会触发跳跃，方向由客户端控制。";
     document.querySelector("#status").textContent="";
   }
   function point(x,y) {
