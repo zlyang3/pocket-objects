@@ -82,7 +82,7 @@ const PetExport = (() => {
   }
   async function pack(id) {
     const key="pocket-"+id;
-    const name={lamp:"折臂台灯",rally:"拉力小车",fan:"桌面电风扇"}[id];
+    const name={lamp:UI.text("Desk lamp"),rally:UI.text("Rally coupe"),fan:UI.text("Desk fan")}[id];
     return packSheet(key,name,atlas(id));
   }
   async function packSheet(key,name,sheet) {

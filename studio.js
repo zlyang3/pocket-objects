@@ -30,9 +30,9 @@
       const line=document.createElement("div");line.className="part";
       const num=document.createElement("b");num.textContent=i+1;
       const field=document.createElement("input");field.type="text";field.value=p.label;
-      field.setAttribute("aria-label","部件 "+(i+1));field.placeholder="部件名称，如左侧卷盘";
+      field.setAttribute("aria-label",UI.text("Part ")+(i+1));field.placeholder=UI.text("Part name, e.g. left reel");
       field.oninput=()=>{p.label=field.value;invalidate();};
-      const remove=document.createElement("button");remove.textContent="移除";
+      const remove=document.createElement("button");remove.textContent=UI.text("Remove");
       remove.onclick=()=>{parts.splice(i,1);invalidate();paintParts();};
       line.append(num,field,remove);$("parts").append(line);
     });
@@ -48,23 +48,23 @@
     a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
   }
   async function copy(text){
-    try{await navigator.clipboard.writeText(text);message("已复制，可粘贴到 Codex 对话。");}
-    catch{message("请复制下面的文字：\n"+text);}
+    try{await navigator.clipboard.writeText(text);message(UI.text("Copied. Paste into your Codex chat."));}
+    catch{message(UI.text("Copy this text:\n")+text);}
   }
   $("copyArt").onclick=()=>{
     const name=$("name").value.trim(),prompt=$("prompt").value.trim();
-    if(!name&&!prompt)return message("先写下想做的物件，或希望怎样修改。");
+    if(!name&&!prompt)return message(UI.text("Describe an object or the change you want first."));
     const lines=[
-      source?"请基于我附上的单图修改，只改我点名的部分，保留其余轮廓、配色和部件关系。":"请生成一张适合做桌宠的物件外观单图。",
-      name && "物件："+name,
-      prompt && "我的要求："+prompt,
-      "除非我另行指定画风，采用复古像素游戏道具风：用清楚的阶梯状像素边缘勾出轮廓，用少量平涂色块表现材质。每种材质用两三档明暗，金属高光也收成几块亮色。避免照片质感、写实产品渲染和柔焦渐变。",
-      "让物件完整入画，背景用对比清楚的单色。选一个能看清主要部件的角度，缩到桌宠大小仍能一眼认出来。这一步只出一张图，等我确认再做切片。"
+      source?UI.text("Edit the attached image. Change only the details I specify and preserve the remaining silhouette, colors, and part relationships."):UI.text("Generate one concept image of an object for a desktop pet."),
+      name && UI.text("Object: ")+name,
+      prompt && UI.text("My instructions: ")+prompt,
+      UI.text("Unless I specify another style, draw a retro pixel-art game prop with stepped edges, flat colors, and two or three shades per material. Use a few bright pixels for metal highlights. Avoid photographic textures, realistic product renders, and soft gradients."),
+      UI.text("Show the whole object against a contrasting solid background. Choose a view that keeps its main parts recognizable at pet size. Deliver one image and wait for my approval before slicing.")
     ];
     copy(lines.filter(Boolean).join("\n"));
   };
   async function readImage(url){
-    if(!/^data:image\/(?:png|jpeg|webp);base64,/i.test(url))throw Error("请选择 PNG、JPEG 或 WebP 图片。");
+    if(!/^data:image\/(?:png|jpeg|webp);base64,/i.test(url))throw Error(UI.text("Choose a PNG, JPEG, or WebP image."));
     const image=new Image();image.src=url;await image.decode();return image;
   }
   function asData(file){return new Promise((resolve,reject)=>{
@@ -74,7 +74,7 @@
   function onFile(id,action){
     $(id).onchange=async e=>{
       const f=e.target.files[0];e.target.value="";if(!f)return;
-      try{await action(f);}catch(err){message("未导入："+err.message);}
+      try{await action(f);}catch(err){message(UI.text("Import failed: ")+err.message);}
     };
   }
   onFile("photo",async file=>{
@@ -85,14 +85,14 @@
   });
   ["name","prompt","idle","hover"].forEach(k=>$(k).oninput=invalidate);
   $("confirmArt").onclick=()=>{
-    if(!source || !$("name").value.trim())return message("请先导入定稿单图，并填写物件名称。");
+    if(!source || !$("name").value.trim())return message(UI.text("Import the approved image and enter an object name."));
     go(1);
   };
   $("backArt").onclick=()=>go(0);$("backRig").onclick=()=>{seq++;go(1);};
   $("brief").onclick=()=>{
     const work=data();
-    if(!work.idle || !work.hover)return message("请写下待机和悬停时的动作，包括哪些部分保持固定。");
-    if(parts.some(p=>!p.label.trim()))return message("请给每个标记命名，或移除不需要的标记。");
+    if(!work.idle || !work.hover)return message(UI.text("Describe idle and hover motion, including which parts stay fixed."));
+    if(parts.some(p=>!p.label.trim()))return message(UI.text("Name each marker or remove the ones you do not need."));
     revision??=crypto.randomUUID();
     const brief={format:"pocket-brief-1",project,revision,...work};
     save(new Blob([JSON.stringify(brief)],{type:"application/json"}),"pocket-brief.json");go(2);
@@ -100,22 +100,22 @@
   onFile("resume",async file=>{
     const b=JSON.parse(await file.text());
     if(b.format!=="pocket-brief-1" || !b.project || !b.revision || !Array.isArray(b.parts))
-      throw Error("需要从这里下载的 pocket-brief.json。");
+      throw Error(UI.text("Choose a pocket-brief.json downloaded from this studio."));
     await readImage(b.image);artSeq++;invalidate();source=b.image;$("art").src=source;
     for(const k of ["name","idle","hover","prompt"])$(k).value=b[k]||"";
     parts=b.parts;project=b.project;revision=b.revision;paintParts();go(2);
   });
-  $("copyBuild").onclick=()=>copy("请读取附件 pocket-brief.json，按 Pocket Objects 仓库 AUTHORING.md 准备素材。"+
-    "先查看制作单内的定稿图、部件标记和待机/悬停描述。按这些要求制作对齐的部件切片和 rig，运行 tools/build_material.py，交付 material.json 让我回网页预览。");
+  $("copyBuild").onclick=()=>copy(UI.text("Read the attached pocket-brief.json and prepare the materials using AUTHORING.md in the Pocket Objects repository. ")+
+    UI.text("Inspect the approved image, markers, and idle and hover descriptions. Create aligned part slices and a rig, run tools/build_material.py, and return material.json for preview in the studio."));
   async function makeAtlas(m){
     const [w,h,count]=m.size;
     if(![w,h,count].every(v=>Number.isInteger(v)&&v>0) || m.format!=="pocket-material-1")
-      throw Error("素材格式或切片尺寸有误。");
+      throw Error(UI.text("Invalid material format or slice dimensions."));
     const valid=(frames,n)=>Array.isArray(frames)&&frames.length===n&&frames.every(i=>Number.isInteger(i)&&i>=0&&i<m.poses.length);
-    if(!valid(m.idle,6)||!valid(m.hover,5))throw Error("需要 6 个待机姿态和 5 个悬停姿态索引。");
+    if(!valid(m.idle,6)||!valid(m.hover,5))throw Error(UI.text("Provide six idle and five hover pose indices."));
     const poses=await Promise.all(m.poses.map(async url=>{
       const img=await readImage(url);
-      if(img.width!==count*w || img.height!==h)throw Error("切片图尺寸与素材声明不一致。");
+      if(img.width!==count*w || img.height!==h)throw Error(UI.text("The slice image dimensions do not match the material file."));
       const slices=Array.from({length:count},(_,z)=>{
         const plane=Desk.canvas(w,h);
         plane.getContext("2d").drawImage(img,z*w,0,w,h,0,0,w,h);
@@ -137,11 +137,11 @@
   onFile("material",async file=>{
     const token=++seq;
     const m=JSON.parse(await file.text());
-    if(m.briefId!==revision)throw Error("素材对应另一版制作单，请导入匹配的制作单或重新生成素材。");
+    if(m.briefId!==revision)throw Error(UI.text("This material belongs to a different brief revision. Import the matching brief or rebuild the material."));
     const next=await makeAtlas(m);
     if(token!==seq || step!==2)return;
     sheet=next;$("approve").checked=false;$("zip").disabled=true;go(2);play("idle");
-    message("素材已载入。可以切换动作，或将鼠标移入预览。");
+    message(UI.text("Material loaded. Select a motion or hover over the preview."));
   });
   function play(next){
     mode=next;clock=performance.now();
@@ -167,8 +167,9 @@
   $("zip").onclick=async()=>{
     if(!sheet||!$("approve").checked)return;
     const key="pocket-"+project;
-    try{save(await PetExport.packSheet(key,$("name").value.trim(),sheet),key+".zip");message("ZIP 已导出。解压到 ~/.codex/pets/ 后，在 Codex 里选择这个物件。");}
-    catch(err){message("导出失败："+err.message);}
+    try{save(await PetExport.packSheet(key,$("name").value.trim(),sheet),key+".zip");message(UI.text("ZIP exported. Extract it into ~/.codex/pets/ and select the object in Codex."));}
+    catch(err){message(UI.text("Export failed: ")+err.message);}
   };
+  document.addEventListener("languagechange",()=>{paintParts();message("");});
   go(0);requestAnimationFrame(animate);
 })();

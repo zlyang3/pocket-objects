@@ -1,22 +1,23 @@
-<!doctype html>
-<html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pocket Objects · 像素桌宠工作台</title><link rel="stylesheet" href="style.css"></head>
+<!DOCTYPE html>
+
+<html lang="en">
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-i18n="Pocket Objects · Pet workbench">Pocket Objects · Pet workbench</title><link href="style.css" rel="stylesheet"/></head>
 <body>
-<header><div class="wrap nav"><span class="brand"><i class="mark"></i>Pocket Objects</span><a href="studio.html">制作自己的桌宠 <span aria-hidden="true">↘</span></a></div></header>
+<header><div class="wrap nav"><span class="brand"><i class="mark"></i>Pocket Objects</span><a href="studio.html"><span data-i18n="Make your own pet">Make your own pet</span><span aria-hidden="true">↘</span></a><select aria-label="Language / 语言" id="language"><option value="en">English</option><option value="zh-CN">中文</option></select></div></header>
 <main class="wrap">
-<div class="intro"><h1>Pocket <em>Objects</em><span>.</span></h1><p>把桌上的小物件，变成会回应你的像素伙伴。</p></div>
+<div class="intro"><h1>Pocket <em>Objects</em><span>.</span></h1><p data-i18n="Turn everyday objects into pixel companions that respond to you.">Turn everyday objects into pixel companions that respond to you.</p></div>
 <div class="workbench">
-<section class="stagebox" aria-label="互动工作台"><div class="stage" id="stage">
-<div class="stagehead"><span><i class="live"></i> LIVE DESK</span><b id="stageName">折臂台灯</b></div>
-<canvas id="desk" width="400" height="278" tabindex="0" aria-label="桌宠待机与悬停预览"></canvas>
-<small id="hint">将鼠标移到物件上，预览悬停动作</small>
-</div><div class="tools"><button id="hover">播放悬停</button><button id="reset"><i>↺</i> 回到待机</button></div></section>
-<aside id="collection"><h2>物件架 <small>COLLECTION</small></h2><div id="choices">
-<button class="choice active" data-id="lamp" aria-pressed="true"><canvas width="88" height="78"></canvas><span><b>折臂台灯</b><small>Desk lamp</small></span><i>↗</i></button>
-<button class="choice" data-id="rally" aria-pressed="false"><canvas width="88" height="78"></canvas><span><b>拉力小车</b><small>Rally coupe</small></span><i>↗</i></button>
-<button class="choice" data-id="fan" aria-pressed="false"><canvas width="88" height="78"></canvas><span><b>桌面电风扇</b><small>Desk fan</small></span><i>↗</i></button></div>
-<div class="export"><h3>带到 Codex</h3><p id="exportText">将选中的物件和动作图集打包。</p><button id="download" disabled>导出桌宠 <span aria-hidden="true">↓</span></button><small id="status" role="status"></small></div>
+<section aria-label="Interactive workbench" class="stagebox" data-i18n-aria-label="Interactive workbench"><div class="stage" id="stage">
+<div class="stagehead"><span><i class="live"></i> LIVE DESK</span><b data-i18n="Desk lamp" id="stageName">Desk lamp</b></div>
+<canvas aria-label="Idle and hover preview" data-i18n-aria-label="Idle and hover preview" height="278" id="desk" tabindex="0" width="400"></canvas>
+<small data-i18n="Hover over the object to preview its animation" id="hint">Hover over the object to preview its animation</small>
+</div><div class="tools"><button data-i18n="Play hover" id="hover">Play hover</button><button id="reset"><i>↺</i><span data-i18n="Return to idle">Return to idle</span></button></div></section>
+<aside id="collection"><h2><span data-i18n="Collection">Collection</span></h2><div id="choices">
+<button aria-pressed="true" class="choice active" data-id="lamp"><canvas height="78" width="88"></canvas><span><b data-i18n="Desk lamp">Desk lamp</b></span><i>↗</i></button>
+<button aria-pressed="false" class="choice" data-id="rally"><canvas height="78" width="88"></canvas><span><b data-i18n="Rally coupe">Rally coupe</b></span><i>↗</i></button>
+<button aria-pressed="false" class="choice" data-id="fan"><canvas height="78" width="88"></canvas><span><b data-i18n="Desk fan">Desk fan</b></span><i>↗</i></button></div>
+<div class="export"><h3 data-i18n="Take it to Codex">Take it to Codex</h3><p data-i18n="Download the selected object and its animation sheet." id="exportText">Download the selected object and its animation sheet.</p><button disabled="" id="download"><span data-i18n="Export pet">Export pet</span><span aria-hidden="true">↓</span></button><small id="status" role="status"></small></div>
 </aside></div></main>
-<script src="assets/rally.js"></script><script src="fan.js"></script><script src="render.js"></script><script src="export.js"></script><script src="desk.js"></script>
+<script src="language.js"></script><script src="assets/rally.js"></script><script src="fan.js"></script><script src="render.js"></script><script src="export.js"></script><script src="desk.js"></script>
 </body></html>

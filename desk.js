@@ -14,6 +14,10 @@ const bench = (() => {
     }
     document.querySelector("#status").textContent="";
   }
+  document.addEventListener("languagechange",()=>{
+    document.querySelector("#stageName").textContent=document.querySelector(".choice.active b").textContent;
+    document.querySelector("#status").textContent="";
+  });
   function play(hover){
     entered=hover;start=performance.now();previous=-1;
   }
@@ -49,14 +53,14 @@ const bench = (() => {
   }).catch(err=>document.querySelector("#status").textContent=err.message);
   document.querySelector("#download").onclick=async e=>{
     const b=e.currentTarget, id=state.id, status=document.querySelector("#status");
-    b.disabled=true;status.textContent="正在生成动作图集…";
+    b.disabled=true;status.textContent=UI.text("Building the animation sheet…");
     try {
       const blob=await PetExport.pack(id);
       const url=URL.createObjectURL(blob);
       const a=document.createElement("a");a.href=url;a.download="pocket-"+id+".zip";a.click();
       setTimeout(()=>URL.revokeObjectURL(url),30000);
-      status.textContent="解压到 ~/.codex/pets/ 后，在 Codex 中选择它。";
-    } catch(err){status.textContent="导出失败："+err.message;}
+      status.textContent=UI.text("Extract into ~/.codex/pets/ and select it in Codex.");
+    } catch(err){status.textContent=UI.text("Export failed: ")+err.message;}
     finally{b.disabled=false;}
   };
   return {state,select};

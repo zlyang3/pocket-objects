@@ -1,6 +1,6 @@
 # Pocket Objects
 
-[中文 README](README.zh-CN.md)
+[Read in Chinese](README.zh-CN.md)
 
 Turn everyday objects into pixel-art pets for Codex. Hover over the rally coupe and it spins in place. Hover over the desk lamp and its shade turns while the base stays planted.
 
@@ -10,7 +10,7 @@ Recorded from the Windows Codex pet overlay. The arrow marks the mouse position 
 
 ## Try a pet
 
-Download or clone the repository and open [index.html](index.html) locally in a browser. Pick an object and hover over it, or use the hover playback button. The workbench plays the idle and hover frames from the same sprite sheet that goes into the ZIP.
+Download or clone the repository and open [index.html](index.html) locally in a browser. The workbench and Object Studio open in English. Use the language selector to switch to Chinese. Pick an object and hover over it, or use the hover playback button. The workbench plays the idle and hover frames from the same sprite sheet that goes into the ZIP.
 
 | Pet | Hover animation |
 | --- | --- |
@@ -18,7 +18,7 @@ Download or clone the repository and open [index.html](index.html) locally in a 
 | Desk lamp | The arm and shade swivel together above a fixed base. |
 | Desk fan | Three blades spin behind a stationary grille. |
 
-Choose **导出桌宠** to download the selected pet. Extract the pet folder into `~/.codex/pets/` (or the `pets/` directory under your custom Codex home), then select it in Codex. Each ZIP includes a manifest and a transparent v2 sprite sheet with nine animation states and sixteen directional poses. Codex controls when these play. On the tested Windows build, hovering selects the five-frame action in the `jumping` row. [Windows cursor behavior](https://github.com/openai/codex/issues/33224)
+Choose **Export pet** to download the selected pet. Extract the pet folder into `~/.codex/pets/` (or the `pets/` directory under your custom Codex home), then select it in Codex. Each ZIP includes a manifest and a transparent v2 sprite sheet with nine animation states and sixteen directional poses. Codex controls when these play. On the tested Windows build, hovering selects the five-frame action in the `jumping` row. [Windows cursor behavior](https://github.com/openai/codex/issues/33224)
 
 ## Make your own
 
