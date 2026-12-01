@@ -20,7 +20,9 @@ const bench = (() => {
     });
     document.querySelector("#stageName").textContent=labels[id][0];
     document.querySelector("#hint").textContent=labels[id][1];
-    document.querySelector("#exportText").textContent="把"+labels[id][0]+"的动作打包为桌宠。Windows 版 Codex 的实体鼠标悬停会触发跳跃，方向由客户端控制。";
+    document.querySelector("#exportText").textContent=id==="rally"
+      ? "在 Codex 里，把鼠标移到小车上，它就会原地转圈。"
+      : "在 Codex 里，把鼠标移到台灯上，它就会跳一下。";
     document.querySelector("#status").textContent="";
   }
   function point(x,y) {
