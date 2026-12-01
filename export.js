@@ -20,13 +20,9 @@ const PetExport = (() => {
         pose.lift=(1-Math.cos(phase*2))*2;break;
       case 3: pose.angle+=[0,-.58,.42,0][i];pose.lift=[0,3,2,0][i];break;
       case 4:
-        if (id === "rally") {
-          // Native hover plays this five-frame row and holds its last frame longer.
-          // Start turning on entry and land exactly on the parked heading.
-          if (i < counts[row] - 1) pose.angle += tau * (i + 1) / counts[row];
-        } else {
-          pose.lift = [0,13,31,16,0][i];
-        }
+        // Finish on the rest pose, which the native hover sequence holds longer.
+        // Each part's turn function determines whether it follows this heading.
+        if (i < counts[row] - 1) pose.angle += tau * (i + 1) / counts[row];
         break;
       case 5: pose.angle += [0,.08,-.17,.25,-.18,.08,.04,0][i];pose.lift=[0,1,0,-2,-4,-4,-3,-1][i];break;
       case 6: pose.angle += [0,.22,.42,.42,.20,0][i];break;

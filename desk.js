@@ -22,7 +22,7 @@ const bench = (() => {
     document.querySelector("#hint").textContent=labels[id][1];
     document.querySelector("#exportText").textContent=id==="rally"
       ? "在 Codex 里，把鼠标移到小车上，它就会原地转圈。"
-      : "在 Codex 里，把鼠标移到台灯上，它就会跳一下。";
+      : "在 Codex 里，把鼠标移到台灯上，灯头会绕着固定的底座转一圈。";
     document.querySelector("#status").textContent="";
   }
   function point(x,y) {
