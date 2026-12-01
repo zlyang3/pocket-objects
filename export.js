@@ -4,7 +4,12 @@ const PetExport = (() => {
   const tau=Math.PI*2;
   function poseFor(id,row,i) {
     const phase=i/counts[row]*tau, swing=Math.sin(phase);
-    const pose={angle:-.84,scale:id==="lamp"?1.83:1.98,lift:0};
+    const pose={angle:id==="fan"?-.28:-.84,scale:id==="rally"?1.98:1.83,lift:0};
+    if(id==="fan" && (row===4 || row===7)){
+      // Three blades repeat every 120 degrees; five small steps read as forward motion.
+      pose.rotor=(i+1)*tau/(3*counts[row]);
+      return pose;
+    }
     switch(row){
       case 0:
         if (id === "rally") {
@@ -37,7 +42,7 @@ const PetExport = (() => {
     counts.forEach((count,row)=>{
       for(let i=0;i<count;i++){
         const pose=poseFor(id,row,i);
-        Desk.draw(ctx,id,i*192+96,row*208+(id==="lamp"?166:134),pose);
+        Desk.draw(ctx,id,i*192+96,row*208+(id==="rally"?134:166),pose);
       }
     });
     return sheet;
@@ -75,7 +80,7 @@ const PetExport = (() => {
   }
   async function pack(id) {
     const key="pocket-"+id;
-    const name=id==="lamp"?"折臂台灯":"拉力小车";
+    const name={lamp:"折臂台灯",rally:"拉力小车",fan:"桌面电风扇"}[id];
     const manifest={id:key,displayName:name,description:"Pocket Objects · "+name,
                     spriteVersionNumber:2,spritesheetPath:"spritesheet.png"};
     const img=await new Promise((resolve,reject)=>atlas(id).toBlob(b=>b?resolve(b):reject(Error("PNG encoding failed")),"image/png"));

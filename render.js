@@ -86,11 +86,12 @@ const Desk = (() => {
       {slices:solid([14,57],lampArm), turn:p => p.angle},
       {slices:solid([29,65],shade), turn:p => p.angle}
     ];
+    objects.fan = Fan.create(solid, metal, canvas);
     objects.rally = [{slices:car,turn:p=>p.angle}];
   }
   function draw(ctx, id, x, y, pose) {
     const {scale=1, gap=1, lift=0, squeeze=.68} = pose;
-    const pieces=objects[id].flatMap(part => part.slices.map(layer => ({
+    const pieces=objects[id].flatMap(part => (part.slicesFor ? part.slicesFor(pose) : part.slices).map(layer => ({
       layer, angle:part.turn(pose)
     })));
     // Global height order keeps the moving shade and its support correctly occluded.
